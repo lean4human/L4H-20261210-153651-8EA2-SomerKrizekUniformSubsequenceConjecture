@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the recurrence computes w_k from the free initial k entries. Order k = 2 is included and the reversal gives coefficients a_1 on w_(n+1) and a_2 on w_n.",
+      "clause": "recurrence",
+      "conclusion": "The equation constrains w at every n + k via the k preceding terms. The inputs w_0 through w_(k-1) are arbitrary integers as in the preceding paragraph of the paper.",
+      "definitions": "Mathlib indexes the preceding terms in ascending order by n + i. The reversed Fin index sends zero-based i to k - 1 - i, so the term at n + i has paper coefficient a_(k-i).",
+      "dependencies": "Target.lean lines 4–6 give the coefficient convention and lines 28–29 impose LinearRecurrence.IsSolution. Both refer to Mathlib’s recurrence definition over Int.",
+      "hypotheses": "The target binds k, the proof that k is at least two, a : Fin k → Int and w : Nat → Int, then requires paperRecurrence a to have w as a solution.",
+      "nonvacuity": "The source has actual admissible recurrences. The pinned counterexample certificate instantiates the equation at order three with integer coefficients and integer initial entries.",
+      "quantifiers": "The source quantifies over every order k at least two, every list of k integer coefficients, every integer sequence w and, in the recurrence equation, every nonnegative n.",
+      "scope_and_credit": "This obligation is the recurrence introduced in §4 on p. 8 by Somer and Křížek. The general order k domain includes their earlier order-two case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime p = 2, exponent e = 1 and E = 1 are included. A negative last coefficient is allowed by the integer gcd condition as in the original recurrence.",
+      "clause": "prime-power-and-last-coefficient",
+      "conclusion": "These arithmetic conditions feed the period and full counts, then the sampled-count implication with the same p, e and E.",
+      "definitions": "The paper modulus is p^e. The index k - 1 in Fin k selects the paper coefficient a_k and Int.gcd gives the nonnegative gcd of that integer coefficient and p.",
+      "dependencies": "The target uses Nat.Prime, natural exponentiation and Int.gcd. The condition k ≥ 2 supplies the Fin k bound for the index of a_k.",
+      "hypotheses": "Nat.Prime p, 1 ≤ e, 0 < E and Int.gcd of a_k with p equal to one are exactly the standing arithmetic requirements of the statement.",
+      "nonvacuity": "The pinned certificate supplies p = 3, e = 1, E = 2 and a_k = −1, which inhabit all four arithmetic hypotheses of the target.",
+      "quantifiers": "For each recurrence, the target takes all natural p, e and E, under prime p, exponent at least one and positive multiplicity. These are the source domains.",
+      "scope_and_credit": "Section 1 states the standing prime convention. Conjecture 4.2 supplies e ≥ 1 and the last-coefficient gcd. Positive E follows from the source’s definition of uniform distribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift t = 0 is excluded by 0 < t. Equality is allowed when comparing with the designated period itself. Periodicity is tested starting at n = 0.",
+      "clause": "least-positive-period",
+      "conclusion": "The least period determines the full window length p^e E used to count the original residues and fixes the multiplicity parameter used to determine the sample length.",
+      "definitions": "Casting each term to ZMod (p ^ e) represents reduction modulo p^e. Function.Periodic asserts equality after a shift for all n, and the comparison makes the shift least among positive periods.",
+      "dependencies": "Lines 9–12 define the predicate via Function.Periodic on the ZMod-valued sequence. Line 35 instantiates its modulus and period with the same p, e and E as the count hypotheses.",
+      "hypotheses": "The target applies this definition at p ^ e * E on line 35. The hypothesis includes positivity, periodicity from the initial index and minimality.",
+      "nonvacuity": "The upstream certificate includes a designated least positive modular period of six for the recurrence at p = 3 and E = 2.",
+      "quantifiers": "The required period works at every starting index n. It is compared with every natural t that is positive and is also a period of the same reduced sequence.",
+      "scope_and_credit": "The comparison preserves the definition of lambda_w in §1, p. 2, and its application in Conjecture 4.2 on p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.range includes zero and includes p^e E − 1 as its final index. The count includes the residue zero and counts separate occurrences at distinct indices.",
+      "clause": "full-period-count",
+      "conclusion": "The uniform distribution requirement is equality of the full-period count to E for every residue. This requirement serves as a premise of the sampled-count conclusion.",
+      "definitions": "Fin modulus gives the canonical representative of each residue, which is cast to ZMod modulus for comparison. The filter counts indices carrying that residue and its cardinality is E.",
+      "dependencies": "Lines 15–18 use Fin, Finset.range, filter and card with equality in ZMod. Line 36 passes the same p ^ e and E as the least-period requirement.",
+      "hypotheses": "The target applies UniformCounts with modulus p ^ e and copies E. Its range uses the exact length in the preceding least-positive-period hypothesis.",
+      "nonvacuity": "The pinned certificate records two occurrences of every residue in its six-term least period modulo three, giving an instance of this premise.",
+      "quantifiers": "For every residue modulo p^e, the full-period count runs through every integer index from zero up to and excluding p^e times E.",
+      "scope_and_credit": "This is the definition of uniform distribution from §1, p. 2, applied to a least period in Conjecture 4.2, §4, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start s = 0 is included. When the gcd equals E the quotient is one, and when the gcd equals one the quotient is E.",
+      "clause": "sampling-parameters",
+      "conclusion": "The chosen g, s and r are used together in UniformSubsequenceCounts, making them the step, the start and the required number of copies in the window.",
+      "definitions": "Nat.Coprime g p expresses gcd(g,p) = 1. The let expression defines r by natural division of E by Nat.gcd g E, the exact quotient because the gcd divides E.",
+      "dependencies": "Lines 37–39 use Nat.Coprime, Nat.gcd and natural division. Positive E guarantees a positive gcd and the exact quotient is positive.",
+      "hypotheses": "The step must be positive and coprime to p. The start is any nonnegative integer by its type Nat, and the gcd in the quotient takes g and E.",
+      "nonvacuity": "There is an eligible step for every prime, namely g = 1. The pinned refutation uses the eligible g = 2 at p = 3 and start zero.",
+      "quantifiers": "For each recurrence and each package of valid period hypotheses, the target takes every positive step g coprime to p and then every natural starting index s.",
+      "scope_and_credit": "Conjecture 4.2 fixes an arbitrary eligible step and an arbitrary nonnegative start. Its intermediate d abbreviates gcd(g,E), which the target substitutes into the quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sampled sequence begins at n = 0 and ends at n = p^e r − 1, so the first sampled term is w_s. Residue zero is included in the universal count.",
+      "clause": "sample-count",
+      "conclusion": "Every residue must occur exactly r times among the first p^e r sampled terms. The Lean proposition states the conjectured implication in its affirmative direction.",
+      "definitions": "The sample term at index n is w at start + n * step. The filter compares that term modulo p^e with the residue and counts the number of qualifying sample indices.",
+      "dependencies": "Lines 21–24 define the sampled filter and its cardinality over Finset.range. Line 39 passes modulus p ^ e, copies r, step g, start s and sequence w in that order.",
+      "hypotheses": "The claim follows the recurrence, arithmetic, least-period and full-period hypotheses and the step conditions. Its window length is the product of the modulus and the derived r.",
+      "nonvacuity": "For the certified instance g = 2 and s = 0, the required count is one. The pinned declaration certifies a failed count for residue one under the full hypotheses.",
+      "quantifiers": "For each eligible step and start, every residue class in the prime-power modulus is quantified, and every sample index in the specified finite range contributes to the count.",
+      "scope_and_credit": "The count is the conclusion of Conjecture 4.2. Somer and Křížek establish the order-two case in Theorem 1.3 and examine three choices in Example 4.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8684fcaf8792e0d18bb9981c6b7cd6985527ff5b84a14b48887996a45c42669b",
+  "repository": "lean4human/L4H-20261210-153651-8EA2-SomerKrizekUniformSubsequenceConjecture",
+  "reviewer_operation": "site-review-0KSGLuLCbsB3fhLKQdLlFUD_BfjKXRxw60fHGEXR1j0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal version states one open conjecture in §4. Its order bound, coefficient indexing, integer values, standing prime convention, exponent and count bounds, last-coefficient gcd, exact least period, uniform full-period counts, arbitrary eligible step, arbitrary start, gcd quotient and finite sampled conclusion all have corresponding frozen Lean expressions. The separate order-two theorem and supporting third-order example are accounted for by their original scope. The fixed Trureturing result addresses the negation of this same complete proposition.",
+  "source_digest": "a4ddd7f3ced2dc36d450cdf6ea47fdcb0b550a89f0cc5b7b5163eaae8cc4f0dc",
+  "target_id": "proposition"
+}
