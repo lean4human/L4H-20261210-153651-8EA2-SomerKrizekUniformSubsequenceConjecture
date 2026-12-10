@@ -24,6 +24,30 @@
           "value": "此猜想追问，对任意阶整数线性递推数列，一个最小周期内的均匀分布能否保证指定长度的等步长子序列中各剩余类出现次数相同。定理 1.3 证明了二阶情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes order two, prime two, exponent one, one copy and start zero. Positive shifts are compared for minimality. The original and sampled windows include index zero and end at one less than their respective lengths.",
+        "correspondence": {
+          "conclusion": "For every nonnegative start and each admitted step g, every residue modulo p^e is required to occur r times at sample indices 0 through p^e r − 1, with r equal to E divided by gcd(g,E).",
+          "correspondence": "The frozen source and Lean agree on every domain and quantifier. Natural ranges implement the inclusive last index by an exclusive upper bound, and the target substitutes the paper’s definition of d directly into r.",
+          "definitions": "The paper’s newest-to-oldest coefficient order is obtained by reversing Fin k indices in Mathlib’s recurrence. Modular equality is equality in ZMod, residues are indexed by Fin, and both windows count satisfying indices using Finset cardinality.",
+          "hypotheses": "The source requires k ≥ 2, integer coefficients and sequence values, prime p, positive e and E, gcd(a_k,p) = 1, least positive period p^e E, E occurrences of every residue in that period, and a positive step coprime to p.",
+          "reviewer": "site-review-0KSGLuLCbsB3fhLKQdLlFUD_BfjKXRxw60fHGEXR1j0",
+          "scope": "The target is the single full conjecture from §4. The nearby unnumbered extension is the same question. Theorem 1.3 proves the order-two case and Example 4.3 checks one recurrence at three step choices.",
+          "source_statement": "Somer and Křížek, Integers 25 (2025), Article A1, §4, Conjecture 4.2, printed and PDF p. 8. The preceding paragraph defines the order-k recurrence and §1 defines prime, period and uniform distribution."
+        },
+        "dependencies": "The target imports Mathlib and uses LinearRecurrence.IsSolution, Function.Periodic, ZMod, finite representatives and filtered finite ranges. The separately cited Trureturing result is used by the candidate disproof.",
+        "domains": "All coefficient and sequence values range over Int. Orders, prime and exponent parameters, copy counts, steps and starts range over Nat with the stated lower bounds. Fin (p ^ e) enumerates the canonical representatives of the residue classes.",
+        "evidence": {
+          "audit_sha256": "3fab7b76171d8bed29314c0bb8a4456184bd280563f05fcd7e804f4af4380b46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8684fcaf8792e0d18bb9981c6b7cd6985527ff5b84a14b48887996a45c42669b"
+        },
+        "nonvacuity": "The fixed Trureturing certificate exhibits an integer recurrence of order three with least period six modulo three and two occurrences of each residue. Its step two and start zero meet the sampling premises and witness the failure of the conjectured conclusion.",
+        "preparer": "site-publication-6224b75dc7986c7f9166186acee17af40f3c3541",
+        "reviewer": "site-review-0KSGLuLCbsB3fhLKQdLlFUD_BfjKXRxw60fHGEXR1j0",
+        "source_sha256": "a4ddd7f3ced2dc36d450cdf6ea47fdcb0b550a89f0cc5b7b5163eaae8cc4f0dc",
+        "target_digest": "c2127ccb952f78036249b7f889460cc6ec8540a8bf9e808de75422844f9e5002"
+      },
       "source": {
         "authors": [
           "Lawrence Somer",
@@ -35,7 +59,7 @@
         "revision": "6224b75dc7986c7f9166186acee17af40f3c3541",
         "sha256": "a4ddd7f3ced2dc36d450cdf6ea47fdcb0b550a89f0cc5b7b5163eaae8cc4f0dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2127ccb952f78036249b7f889460cc6ec8540a8bf9e808de75422844f9e5002"
     }
   }
