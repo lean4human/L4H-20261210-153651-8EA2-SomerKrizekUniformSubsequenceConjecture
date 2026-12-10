@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153651-8EA2-SomerKrizekUniformSubsequenceConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $g$ with $\\gcd(g,p)=1$ and every nonnegative integer $s$, set $r=E/\\gcd(g,E)$. Does each residue class modulo $p^e$ occur exactly $r$ times among the terms $w_{s+ng}$ with $0\\le n<p^e r$?",
+          "title": "Somer–Křížek conjecture on uniform subsequences of linear recurrences",
+          "value": "The conjecture asks whether uniformity over a least period forces equal residue counts in arithmetic subsequences of the prescribed length for integer linear recurrences of arbitrary order. Theorem 1.3 establishes this implication at order two."
+        },
+        "zh": {
+          "statement": "对每个满足 $\\gcd(g,p)=1$ 的正整数 $g$ 和每个非负整数 $s$，令 $r=E/\\gcd(g,E)$。在 $0\\le n<p^e r$ 所对应的各项 $w_{s+ng}$ 中，模 $p^e$ 的每个剩余类是否都恰好出现 $r$ 次？",
+          "title": "Somer–Křížek 关于线性递推数列子序列均匀分布的猜想",
+          "value": "此猜想追问，对任意阶整数线性递推数列，一个最小周期内的均匀分布能否保证指定长度的等步长子序列中各剩余类出现次数相同。定理 1.3 证明了二阶情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lawrence Somer",
+          "Michal Křížek"
+        ],
+        "locator": "§4 (Conclusions), Conjecture 4.2, printed p. 8 (PDF page 8). The preceding paragraph specifies the recurrence and its coefficient order.",
+        "path": "README.md",
+        "prior_credit": "Lawrence Somer and Michal Křížek proved the second-order case in Theorem 1.3 and posed the extension to arbitrary order as Conjecture 4.2. Example 4.3 checks selected steps for one third-order recurrence. The Trureturing archive credits the counterexample candidate to the public handoff in issue 7333, comment 5733245266. The fixed Trureturing declaration certifies a third-order counterexample to the full conjecture.",
+        "revision": "6224b75dc7986c7f9166186acee17af40f3c3541",
+        "sha256": "a4ddd7f3ced2dc36d450cdf6ea47fdcb0b550a89f0cc5b7b5163eaae8cc4f0dc"
+      },
+      "state": "preparing",
+      "target_digest": "c2127ccb952f78036249b7f889460cc6ec8540a8bf9e808de75422844f9e5002"
+    }
+  }
 }
